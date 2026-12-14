@@ -30,7 +30,7 @@
       </el-table-column>
     </el-table>
 
-    <el-dialog v-model="detailVisible" title="计划明细" width="700px">
+    <el-dialog v-model="detailVisible" title="计划明细" width="88%">
       <el-table :data="items" border size="small" max-height="460">
         <el-table-column prop="planDate" label="日期" width="120" />
         <el-table-column label="餐次" width="90">

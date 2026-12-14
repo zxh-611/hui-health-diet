@@ -112,7 +112,11 @@ public class PlanService {
         List<PlanItem> items = itemMapper.selectList(new LambdaQueryWrapper<PlanItem>()
                 .eq(PlanItem::getPlanId, planId)
                 .orderByAsc(PlanItem::getPlanDate)
-                .orderByAsc(PlanItem::getMealType));
+                .orderByAsc(PlanItem::getId));
+        // 列表按“早→午→晚”排序，避免按字符串排序出现早/晚/午的错乱
+        Map<String, Integer> mealOrder = Map.of("BREAKFAST", 1, "LUNCH", 2, "DINNER", 3);
+        items.sort(Comparator.comparing(PlanItem::getPlanDate)
+                .thenComparing(i -> mealOrder.getOrDefault(i.getMealType(), 9)));
         Map<Long, Recipe> recipeMap = new HashMap<>();
         for (PlanItem item : items) {
             recipeMap.computeIfAbsent(item.getRecipeId(), id -> recipeMapper.selectById(id));

@@ -42,6 +42,8 @@ health-diet/
 ## 三、启动步骤
 
 1. **建库导数据**（MySQL 8）
+   - 省事做法：在项目根目录运行 `powershell -ExecutionPolicy Bypass -File .\sql\导入数据库.ps1`，按提示输入 MySQL 账号密码即可。
+   - 手动做法：
    ```sql
    source sql/schema.sql;
    source sql/data.sql;
@@ -60,6 +62,8 @@ health-diet/
    npm run dev
    ```
    访问 http://localhost:5173，Vite 已把 `/api` 代理到 8080。
+
+> 已在本机验证：后端 `mvn -DskipTests package` 成功产出 `backend/target/health-diet-1.0.0.jar`（28 MB），前端 `npm run build` 成功产出 `frontend/dist`。也可以直接 `java -jar backend\target\health-diet-1.0.0.jar` 启动后端。
 
 ## 四、演示账号
 

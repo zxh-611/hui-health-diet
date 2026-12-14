@@ -23,7 +23,9 @@
           <el-switch :model-value="row.status === 1" @change="(v) => changeStatus(row, v)" />
         </template>
       </el-table-column>
-      <el-table-column prop="createTime" label="注册时间" width="180" />
+      <el-table-column label="注册时间" width="180">
+        <template #default="{ row }">{{ (row.createTime || '').replace('T', ' ') }}</template>
+      </el-table-column>
       <el-table-column label="操作" width="130">
         <template #default="{ row }">
           <el-button link type="primary" @click="resetPwd(row)">重置密码</el-button>
