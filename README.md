@@ -49,6 +49,7 @@ health-diet/
    source sql/data.sql;
    ```
 2. **改数据库账号**：`backend/src/main/resources/application.yml` 里的 `username/password`，或设置环境变量 `DB_USER`、`DB_PASSWORD`。
+   最省事的做法：直接运行项目根目录的 `powershell -ExecutionPolicy Bypass -File .\启动后端.ps1`，按提示输入 MySQL 密码即可（密码只放环境变量，不写进代码，方便提交）。
 3. **启动后端**
    ```bash
    cd backend
