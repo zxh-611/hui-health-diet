@@ -1,5 +1,11 @@
 # 个性化健康饮食系统（DietCare）
 
+![CI](https://github.com/zxh-611/hui-health-diet/actions/workflows/ci.yml/badge.svg)
+![Java](https://img.shields.io/badge/Java-17-blue)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen)
+![Vue](https://img.shields.io/badge/Vue-3.5-42b883)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 基于 **Spring Boot 3.2 + MyBatis-Plus + MySQL 8 + Vue 3 + Vite + Element Plus** 的前后端分离课程大作业。
 系统按用户的身体数据计算每日目标热量与三大营养素，据此推荐食谱、一键生成饮食计划，并记录每日摄入、统计趋势。
 
@@ -112,3 +118,7 @@ health-diet/
 - **401 一直跳登录**：token 过期（默认 24 小时），重新登录即可。
 - **时间显示差 8 小时**：确认 `application.yml` 的 `serverTimezone=Asia/Shanghai` 与 `jackson.time-zone`。
 - **中文乱码**：数据库、表、连接串都应是 `utf8mb4`。
+
+## 七、许可证
+
+本项目采用 [MIT](LICENSE) 许可证。
